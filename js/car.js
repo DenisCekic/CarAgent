@@ -42,7 +42,6 @@ export class Car {
 
     // Wheels
     const wheelGeo = new THREE.CylinderGeometry(0.42, 0.42, 0.34, 14);
-    wheelGeo.rotateX(Math.PI / 2);
     for (const [x, z] of [[0.82, 0.85], [-0.82, 0.85], [0.82, -0.85], [-0.82, -0.85]]) {
       add(wheelGeo, wheelMat, x, 0.42, z);
     }
