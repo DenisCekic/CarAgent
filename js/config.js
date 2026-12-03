@@ -31,5 +31,5 @@ export const CONFIG = {
   },
 
   // --- Playfield ---
-  playfield: 40,  // half-extent the car is clamped to (just inside the outer roads)
+  playfield: 61,  // half-extent the car is clamped to (edge of grass mesh)
 };
