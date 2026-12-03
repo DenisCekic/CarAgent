@@ -82,7 +82,7 @@ export class Car {
     // Steering (effectiveness scales with speed; inverts when reversing)
     const steerFactor = clamp(Math.abs(this.speed) / c.steerRefSpeed, 0, 1);
     const dir = this.speed >= 0 ? 1 : -1;
-    this.heading += input.steer * c.steerRate * steerFactor * dir * dt;
+    this.heading -= input.steer * c.steerRate * steerFactor * dir * dt;
     this.group.rotation.y = this.heading;
 
     // Integrate position
