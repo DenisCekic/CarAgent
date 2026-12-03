@@ -78,8 +78,8 @@ export function readInput() {
   let throttle = 0;
   let brake = 0;
 
-  // Keyboard: positive steer → heading increases → car moves +X → screen RIGHT
-  // (verified empirically: +X appears on the right side of the screen)
+  // Keyboard: positive steer = turn RIGHT on screen. The camera looks down +Z,
+  // so screen-right is -X; Car.update() therefore DEcreases heading for +steer.
   if (state.left) steer -= 1;    // Left key → negative steer → -X → screen left
   if (state.right) steer += 1;   // Right key → positive steer → +X → screen right
   if (state.gas) throttle = 1;
