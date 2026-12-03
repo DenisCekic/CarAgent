@@ -12,3 +12,4 @@ node_modules/
 .serve/
 server.log
 *.log
+*.code-workspace
