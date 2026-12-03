@@ -78,17 +78,16 @@ export function readInput() {
   let throttle = 0;
   let brake = 0;
 
-  // Keyboard: camera at z=-13 → screen-right = world -X
-  // Positive steer → heading increases → car moves +X → screen LEFT
-  // Negative steer → heading decreases → car moves -X → screen RIGHT
-  if (state.left) steer += 1;    // Left key → positive steer → +X → screen left
-  if (state.right) steer -= 1;   // Right key → negative steer → -X → screen right
+  // Keyboard: positive steer → heading increases → car moves +X → screen RIGHT
+  // (verified empirically: +X appears on the right side of the screen)
+  if (state.left) steer -= 1;    // Left key → negative steer → -X → screen left
+  if (state.right) steer += 1;   // Right key → positive steer → +X → screen right
   if (state.gas) throttle = 1;
   if (state.brake) brake = 1;
 
   // Touch drag (takes priority if active)
   if (joy.active) {
-    steer = -joy.dx / R;         // drag left (dx<0) → positive steer → screen left
+    steer = joy.dx / R;          // drag right (dx>0) → positive steer → screen right
     throttle = joy.dy < 0 ? Math.min(-joy.dy / R, 1) : 0;  // drag up (dy<0) → go
     brake = joy.dy > 0 ? Math.min(joy.dy / R, 1) : 0;      // drag down (dy>0) → brake
     steer = Math.max(-1, Math.min(1, steer));
