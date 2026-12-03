@@ -40,33 +40,18 @@
     .chip .icon { font-size: 18px; }
     .chip .unit { font-size: 12px; font-weight: 600; opacity: .6; margin-left: 2px; }
 
-    /* ---- Touch controls ---- */
-    .controls {
-      position: fixed; left: 0; right: 0; bottom: 0;
-      display: flex; justify-content: space-between; align-items: flex-end;
-      padding: 0 calc(16px + env(safe-area-inset-left)) calc(16px + env(safe-area-inset-bottom)) calc(16px + env(safe-area-inset-right));
-      z-index: 10; pointer-events: none;
+    /* ---- Drag hint (mobile) ---- */
+    .drag-hint {
+      position: fixed; bottom: calc(14px + env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%);
+      font-size: 13px; font-weight: 600; color: rgba(255,255,255,0.75);
+      background: rgba(0,0,0,0.25); border-radius: 20px; padding: 6px 16px;
+      pointer-events: none; z-index: 10;
+      opacity: 1; transition: opacity 1.5s ease 3s;
     }
-    .pad { display: flex; flex-direction: column; gap: 12px; pointer-events: auto; }
-    .pad.row { flex-direction: row; gap: 12px; }
-    .btn {
-      width: 74px; height: 74px; border-radius: 22px;
-      background: rgba(255,255,255,0.82);
-      border: 1px solid rgba(255,255,255,0.7);
-      box-shadow: 0 6px 18px rgba(0,0,0,0.18), inset 0 -3px 0 rgba(0,0,0,0.08);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 30px; font-weight: 800; color: #17324a;
-      touch-action: none; cursor: pointer;
-      transition: transform .05s ease, background .1s ease;
-      -webkit-user-select: none; user-select: none;
-    }
-    .btn.active { transform: scale(0.92); background: #fff; box-shadow: inset 0 3px 8px rgba(0,0,0,0.2); }
-    .btn.gas { color: #0a7a3a; }
-    .btn.brake { color: #a52a2a; }
-    .btn.steer { color: #17324a; }
+    .drag-hint.fade { opacity: 0; }
 
-    /* Hide the bottom controls on the start screen for a cleaner look */
-    body.state-start .controls, body.state-start .hud .chip { opacity: 0; }
+    /* Hide HUD on start screen */
+    body.state-start .hud .chip, body.state-start .drag-hint { opacity: 0; }
 
     /* ---- Overlays ---- */
     .overlay {
@@ -101,10 +86,7 @@
     .win-time { font-size: 15px; color: #456; }
     .win-time b { color: #1f7a52; font-size: 20px; }
 
-    @media (max-height: 460px) {
-      .btn { width: 60px; height: 60px; font-size: 24px; }
-      .pad { gap: 9px; }
-    }
+
   </style>
   <script type="importmap">
     {
@@ -123,23 +105,14 @@
     <div class="chip"><span id="hud-speed">0</span><span class="unit">km/h</span></div>
   </div>
 
-  <div class="controls">
-    <div class="pad">
-      <div class="btn steer" id="btn-left" aria-label="steer left">◀</div>
-      <div class="btn steer" id="btn-right" aria-label="steer right">▶</div>
-    </div>
-    <div class="pad row">
-      <div class="btn brake" id="btn-brake" aria-label="brake">▼</div>
-      <div class="btn gas" id="btn-gas" aria-label="accelerate">▲</div>
-    </div>
-  </div>
+  <div class="drag-hint" id="drag-hint">👆 Drag anywhere to drive</div>
 
   <div class="overlay" id="overlay-start">
     <div class="card">
       <h1>🏙️ Low-Poly Coin Drive</h1>
       <div class="big">🪙</div>
       <p>Drive around the little city and collect every coin!</p>
-      <p class="keys"><b>Desktop:</b> WASD / Arrow keys<br /><b>Mobile:</b> on-screen buttons</p>
+      <p class="keys"><b>Desktop:</b> WASD / Arrow keys<br /><b>Mobile:</b> Drag anywhere to steer &amp; accelerate</p>
       <button class="go" id="btn-start">Start Driving</button>
     </div>
   </div>

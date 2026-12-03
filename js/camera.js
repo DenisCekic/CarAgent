@@ -7,7 +7,7 @@ export function followCamera(camera, car, cfg, dt, state = 'playing') {
   const off = cfg.camera.offset;
   if (state === 'start') {
     // slow orbit for the menu
-    camera.position.lerp(_target.set(0, 26, 18), 0.05);
+    camera.position.lerp(_target.set(0, 26, -18), 0.05);
     camera.lookAt(0, 0, 0);
     return;
   }

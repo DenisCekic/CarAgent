@@ -26,7 +26,7 @@ export const CONFIG = {
   // --- Camera ---
   camera: {
     fov: 50,
-    offset: { x: 0, y: 22, z: 13 }, // elevated 3/4 "top-down but 3D"
+    offset: { x: 0, y: 22, z: -13 }, // elevated chase cam (behind car)
     smooth: 6,               // follow lerp strength (per second)
   },
 

@@ -33,6 +33,8 @@ export function initHUD(onStart, onRestart) {
     hideOverlays() {
       if (startOverlay) startOverlay.classList.add('hidden');
       if (winOverlay) winOverlay.classList.add('hidden');
+      const hint = el('drag-hint');
+      if (hint) hint.classList.add('fade');
     },
   };
 }
